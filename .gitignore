@@ -1,0 +1,18 @@
+# Build
+target/
+*.class
+*.jar
+!lib/*.jar
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+
+# OS
+Thumbs.db
+.DS_Store
