@@ -10,10 +10,27 @@ Fork maintenu par **SkyXNetwork** des plugins GCore et CustomCommands de **Guill
 
 | Dossier            | Contenu                                                            |
 |--------------------|--------------------------------------------------------------------|
-| [`gcore/`](gcore/) | GCore **8.50.3-skyxnetworkbeta** - bibliothèque cœur de GuillaumeVDN |
-| [`customcommands/`](customcommands/) | CustomCommands **4.3.1-skyxnetworkbeta** - dépend de GCore |
+| [`gcore/`](gcore/) | GCore **8.50.3-skyxnetworkbeta** — bibliothèque cœur de GuillaumeVDN |
+| [`customcommands/`](customcommands/) | CustomCommands **4.3.1-skyxnetworkbeta** — dépend de GCore |
 
 Les deux projets sont des modules Maven : un seul `mvn package` à la racine construit les deux jars.
+
+## Relation avec les dépôts upstream
+
+Ce dépôt contient l'**historique git complet des deux projets upstream** (importé via `git subtree`), sur lequel les correctifs SkyXNetwork sont appliqués comme commits. Le badge GitHub « forked from » n'est pas affiché (GitHub limite un fork à un seul parent), mais la lignée git est bien celle des dépôts originaux.
+
+Upstreams déclarés en remotes :
+
+- `upstream-gcore` → https://github.com/GuillaumeVDN/plugin-gcore (branche `master`, base du fork GCore)
+- `upstream-customcommands` → https://github.com/GuillaumeVDN/plugin-customcommands (branche `master`, base du fork CustomCommands)
+
+Synchronisation avec l'upstream (exemple pour GCore) :
+
+```bash
+git fetch upstream-gcore
+git subtree pull --prefix=gcore upstream-gcore master --message "Merge upstream gcore"
+# puis rebuild + tests ; en cas de conflit, résolution manuelle standard
+```
 
 ## Build
 
