@@ -36,6 +36,11 @@ public enum Version {
     MC_1_21_R1(CollectionUtils.asList("1.21", "1.21.1"), "v1_21_R1", true),
     MC_1_21_R3(CollectionUtils.asList("1.21.2", "1.21.3"), "v1_21_R2", true),
 
+    // Paper 26.x dropped the "1." prefix from the version string (e.g. "26.1.2.build.74-stable"),
+    // but some forks still expose it as "1.26.1.2-...", so both formats are matched here
+    MC_1_26_R1(CollectionUtils.asList("26.1", "26.1.1", "26.1.2", "26.1.3", "1.26", "1.26.1", "1.26.2", "1.26.3"), "v1_26_R1", true),
+    MC_1_26_R2(CollectionUtils.asList("26.2", "1.26.4", "1.26.5"), "v1_26_R2", true),
+
     UNSUPPORTED(CollectionUtils.asList("UNSUPPORTED"), null) // this will be used if we find a package name that's not listed above (a not yet updated newer
                                                              // version most likely)
     ;
@@ -64,8 +69,12 @@ public enum Version {
     public static final boolean ATLEAST_1_20_5 = CURRENT.isMoreOrEqualsTo(MC_1_20_R4);
     public static final boolean ATLEAST_1_21 = CURRENT.isMoreOrEqualsTo(MC_1_21_R1);
     public static final boolean ATLEAST_1_21_3 = CURRENT.isMoreOrEqualsTo(MC_1_21_R3);
+    public static final boolean ATLEAST_1_26 = CURRENT.isMoreOrEqualsTo(MC_1_26_R1);
     public static final boolean REMAPPED = CURRENT.useRemappedNMSPackages();
-    public static final boolean MOJANG_MAPPINGS = ATLEAST_1_20_5 && classExists("com.destroystokyo.paper.PaperConfig");
+    // Paper >=1.20.5 ships Mojang-mapped NMS ; PaperConfig was removed from the Paper API in 26.x,
+    // so also detect newer Paper via its ServerBuildInfo class (SkyXNetwork fix for Paper 26.1.2)
+    public static final boolean MOJANG_MAPPINGS = ATLEAST_1_20_5
+            && (classExists("com.destroystokyo.paper.PaperConfig") || classExists("io.papermc.paper.ServerBuildInfo"));
 
     private List<String> names;
     String nmsPackage, craftbukkitPackage;

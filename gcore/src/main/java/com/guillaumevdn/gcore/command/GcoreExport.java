@@ -87,6 +87,14 @@ public final class GcoreExport extends Subcommand {
 			implementation = "paper";
 		} catch (Throwable ignored) {
 		}
+		// Paper >=26.x removed PaperConfig from the API (SkyXNetwork fix)
+		if (!implementation.equals("paper")) {
+			try {
+				Class.forName("io.papermc.paper.ServerBuildInfo");
+				implementation = "paper";
+			} catch (Throwable ignored) {
+			}
+		}
 		try {
 			Class.forName("org.spigotmc.SpigotConfig");
 			implementation = "spigot";

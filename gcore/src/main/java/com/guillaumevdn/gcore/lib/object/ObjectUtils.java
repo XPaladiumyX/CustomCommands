@@ -2,6 +2,7 @@ package com.guillaumevdn.gcore.lib.object;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -160,13 +161,39 @@ public final class ObjectUtils {
 		return null;
 	}
 
+	private static volatile Map<String, Sound> soundsByLegacyName;
+
 	public static Sound soundTypeOrNull(String name) {
 		for (Sound sounds : Sound.values()) {
+			if (sounds == null) { // Paper >=26.x : OldEnum-backed interfaces may expose null entries (removed sounds)
+				continue;
+			}
 			if (sounds.name().equalsIgnoreCase(name)) {
 				return sounds;
 			}
 		}
-		return null;
+		// SkyXNetwork fix for Paper >=26.x : Sound became a registry-backed interface whose
+		// constants expose their registry keys (dotted names, e.g. "block.chain.break") instead
+		// of the legacy Bukkit names ("BLOCK_CHAIN_BREAK") ; the legacy constants still exist as
+		// static fields on the interface, so resolve through them
+		Map<String, Sound> byLegacyName = soundsByLegacyName;
+		if (byLegacyName == null) {
+			byLegacyName = new HashMap<>();
+			for (java.lang.reflect.Field field : Sound.class.getFields()) {
+				if (field.getType() != Sound.class || !java.lang.reflect.Modifier.isStatic(field.getModifiers())) {
+					continue;
+				}
+				try {
+					Sound value = (Sound) field.get(null);
+					if (value != null) {
+						byLegacyName.put(field.getName().toUpperCase(), value);
+					}
+				} catch (Throwable ignored) {
+				}
+			}
+			soundsByLegacyName = byLegacyName;
+		}
+		return byLegacyName.get(name.toUpperCase());
 	}
 
 	// ----- cast

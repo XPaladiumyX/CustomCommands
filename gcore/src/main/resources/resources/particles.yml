@@ -84,6 +84,7 @@ SPELL_MOB: |
   ? mobSpell --COLORABLE
 
 SPELL_MOB_AMBIENT: |
+  >=1.20.5 ENTITY_EFFECT --COLORABLE
   >=1.8 SPELL_MOB_AMBIENT --COLORABLE
   ? mobSpellAmbient --COLORABLE
 
@@ -200,6 +201,7 @@ LANDING_LAVA: |
 # -------------------- 1.8 --------------------
 
 BARRIER: |
+  >=1.20.5 BLOCK_MARKER
   >=1.8 BARRIER
 
 MOB_APPEARANCE: |
